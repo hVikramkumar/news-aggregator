@@ -193,7 +193,7 @@ docker run -d -p 27017:27017 --name mongodb mongo
 
 ### Backend (.env on production)
 - [ ] `MONGODB_URI` - Database connection string
-- [ ] `PORT` - 5000 (or as per hosting)
+- [ ] `PORT` - 5001 (or as per hosting)
 - [ ] `NODE_ENV` - production
 - [ ] `NEWSAPI_KEY` - Your NewsAPI key
 - [ ] `NEWSAPI_BASE_URL` - https://newsapi.org/v2

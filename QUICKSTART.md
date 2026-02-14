@@ -67,7 +67,7 @@ If you don't have MongoDB installed locally, you can:
 
 ## ✅ Verify Everything Works
 
-1. Backend should show: "Server running on http://localhost:5000"
+1. Backend should show: "Server running on http://localhost:5001"
 2. Frontend should open automatically at http://localhost:3000
 3. Try searching for articles - should display results
 4. Check "cached" indicator on next search with same filters
@@ -84,7 +84,7 @@ If you don't have MongoDB installed locally, you can:
 |-------|----------|
 | "Cannot GET /health" | Backend not running, start with `npm run dev` in server folder |
 | "No articles found" | Check API key is valid and has quota remaining |
-| "CORS error" | Ensure backend runs on 5000, frontend on 3000 |
+| "CORS error" | Ensure backend runs on 5001, frontend on 3000 |
 | "MongoDB connection error" | Check MongoDB is running or connection string is correct |
 
 ## 📊 Testing the API Directly
@@ -131,7 +131,7 @@ Replace `localhost` with your machine IP:
 ifconfig | grep "inet " | grep -v 127.0.0.1
 
 # Update Frontend API URL in .env or newsService.js
-REACT_APP_API_URL=http://YOUR_IP:5000/api
+REACT_APP_API_URL=http://YOUR_IP:5001/api
 ```
 
 ## 🚀 Ready to Deploy?

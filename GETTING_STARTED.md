@@ -351,9 +351,9 @@ git push -u origin main
 
 | Problem | Solution |
 |---------|----------|
-| Backend not starting | Check MongoDB is running, port 5000 is free |
+| Backend not starting | Check MongoDB is running, port 5001 is free |
 | No articles showing | Verify NewsAPI key is valid and has quota |
-| CORS errors | Ensure backend on 5000, frontend on 3000 |
+| CORS errors | Ensure backend on 5001, frontend on 3000 |
 | Database connection failed | Check MongoDB URI and IP whitelist |
 | Slow responses | Check if results are cached |
 

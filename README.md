@@ -89,7 +89,7 @@ cp .env.example .env
 4. Update `.env` with your configuration:
 ```
 MONGODB_URI=mongodb://localhost:27017/news-aggregator
-PORT=5000
+PORT=5001
 NODE_ENV=development
 NEWSAPI_KEY=your_actual_newsapi_key_here
 NEWSAPI_BASE_URL=https://newsapi.org/v2
@@ -105,7 +105,7 @@ npm run dev
 npm start
 ```
 
-The backend will run on `http://localhost:5000`
+The backend will run on `http://localhost:5001`
 
 ### Frontend Setup
 
@@ -301,7 +301,7 @@ Or upload the `build` folder to Netlify via drag-and-drop.
 - Look at browser console for CORS errors
 
 ### CORS Errors
-- Ensure backend is running on port 5000
+- Ensure backend is running on port 5001
 - Frontend should be on a different port (typically 3000)
 - CORS is configured in Express server
 

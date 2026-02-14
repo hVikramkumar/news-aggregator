@@ -325,9 +325,9 @@ REACT_APP_API_URL=http://localhost:5000/api
 
 | Issue | Quick Fix |
 |-------|-----------|
-| Backend not starting | Check MongoDB running, port 5000 free |
+| Backend not starting | Check MongoDB running, port 5001 free |
 | No articles | Verify NewsAPI key valid and has quota |
-| CORS errors | Ensure ports correct (5000 backend, 3000 frontend) |
+| CORS errors | Ensure ports correct (5001 backend, 3000 frontend) |
 | Database error | Check MongoDB connection string |
 | Blank page | Check browser console for errors |
 
