@@ -47,23 +47,6 @@ const LandingPage = () => {
               <p>Browse 7 categories: Business, Tech, Sports, Health, Science, Entertainment & More</p>
             </div>
 
-            <div className="feature-card">
-              <div className="feature-icon">⚡</div>
-              <h3>Lightning Fast</h3>
-              <p>Instant results with smart caching for optimal performance</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon">🇮🇳</div>
-              <h3>India Focus</h3>
-              <p>Get the latest news specifically from India with Indian sources</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon">📱</div>
-              <h3>Responsive Design</h3>
-              <p>Beautifully designed to work on desktop, tablet, and mobile devices</p>
-            </div>
 
             <div className="feature-card">
               <div className="feature-icon">🎯</div>
