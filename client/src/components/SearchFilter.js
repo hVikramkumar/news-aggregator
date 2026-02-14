@@ -23,14 +23,14 @@ const SearchFilter = ({ onFilter, onClearCache }) => {
   const handleSearch = (e) => {
     e.preventDefault();
     setLoading(true);
-    onFilter(keyword, category);
+    onFilter(keyword, category, null);
     setTimeout(() => setLoading(false), 1000);
   };
 
   const handleReset = () => {
     setKeyword('');
     setCategory('');
-    onFilter('', '');
+    onFilter('', '', null);
   };
 
   return (

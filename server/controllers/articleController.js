@@ -2,8 +2,8 @@ const axios = require('axios');
 const Article = require('../models/Article');
 const SearchCache = require('../models/SearchCache');
 
-const NEWSAPI_KEY = process.env.NEWSAPI_KEY;
-const NEWSAPI_BASE_URL = process.env.NEWSAPI_BASE_URL || 'https://newsapi.org/v2';
+const NEWSDATA_API_KEY = process.env.NEWSDATA_API_KEY;
+const NEWSDATA_BASE_URL = process.env.NEWSDATA_BASE_URL || 'https://newsdata.io/api/1/news';
 const CACHE_EXPIRY = parseInt(process.env.CACHE_EXPIRY || '3600000'); // 1 hour default
 
 const CATEGORIES = [
@@ -16,42 +16,64 @@ const CATEGORIES = [
   'technology'
 ];
 
-// Fetch articles from NewsAPI
-const fetchFromNewsAPI = async (query, category, page = 1) => {
+// Fetch articles from NewsData.io API (Indian News)
+const fetchFromNewsDataAPI = async (query, category, page = 1, fromDate = null) => {
   try {
-    let url = `${NEWSAPI_BASE_URL}/everything`;
     const params = {
-      q: query || 'news',
-      apiKey: NEWSAPI_KEY,
-      page: page,
-      pageSize: 20,
-      sortBy: 'publishedAt'
+      apikey: NEWSDATA_API_KEY,
+      country: 'in', // India
+      language: 'en',
+      size: 20,
+      page: page
     };
 
-    if (category && CATEGORIES.includes(category)) {
-      url = `${NEWSAPI_BASE_URL}/top-headlines`;
-      params.category = category;
-      if (query) params.q = query;
+    // Add search query
+    if (query) {
+      params.q = query;
     }
 
-    const response = await axios.get(url, { params });
+    // Add category filter
+    if (category && CATEGORIES.includes(category)) {
+      params.category = category;
+    }
+
+    // Add date filter (NewsData.io format: YYYY-MM-DD)
+    if (fromDate) {
+      params.from_date = fromDate;
+      params.to_date = fromDate;
+    }
+
+    const response = await axios.get(NEWSDATA_BASE_URL, { params });
+
+    // Transform NewsData.io response to match our article structure
+    const articles = (response.data.results || []).map(item => ({
+      source: { name: item.source_id || 'Indian News' },
+      author: item.creator ? item.creator[0] : 'Unknown',
+      title: item.title,
+      description: item.description || item.content || '',
+      url: item.link,
+      urlToImage: item.image_url || '',
+      publishedAt: item.pubDate,
+      content: item.content || item.description || ''
+    }));
+
     return {
-      articles: response.data.articles || [],
-      totalResults: response.data.totalResults || 0
+      articles: articles,
+      totalResults: response.data.totalResults || articles.length
     };
   } catch (error) {
-    console.error('NewsAPI error:', error.message);
-    throw new Error('Failed to fetch articles from NewsAPI');
+    console.error('NewsData.io API error:', error.message);
+    throw new Error('Failed to fetch articles from NewsData.io');
   }
 };
 
 // Get articles with caching
 exports.getArticles = async (req, res) => {
   try {
-    const { keyword = '', category = '', page = 1 } = req.query;
+    const { keyword = '', category = '', fromDate = null, page = 1 } = req.query;
 
-    // Try to get from cache first
-    if (keyword || category) {
+    // Try to get from cache first (but skip if date filter is applied)
+    if ((keyword || category) && !fromDate) {
       const cachedResult = await SearchCache.findOne({
         keyword: keyword,
         category: category || null
@@ -68,8 +90,8 @@ exports.getArticles = async (req, res) => {
       }
     }
 
-    // Fetch from API
-    const { articles, totalResults } = await fetchFromNewsAPI(keyword, category, page);
+    // Fetch from API with date filter
+    const { articles, totalResults } = await fetchFromNewsDataAPI(keyword, category, page, fromDate);
 
     // Save to cache if keyword or category is provided
     if (keyword || category) {
